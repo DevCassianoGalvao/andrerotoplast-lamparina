@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Scripts | André Coelho</title>
+  <link rel="icon" type="image/png" href="./assets/img/Image (André Coelho).png">
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+  <main class="admin-wrap">
+    <section class="card login-card" id="login-card">
+      <h1>Painel Admin</h1>
+      <p>Gestão de scripts (pixel, Google e códigos customizados).</p>
+      <form id="login-form" class="stack">
+        <label>
+          Usuário
+          <input type="text" id="username" autocomplete="username" required>
+        </label>
+        <label>
+          Senha
+          <input type="password" id="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="btn">Entrar</button>
+      </form>
+      <p class="error" id="login-error"></p>
+    </section>
+
+    <section class="card panel-card hidden" id="panel-card">
+      <div class="panel-head">
+        <h2>Scripts do Site</h2>
+        <button id="logout-btn" class="btn ghost" type="button">Sair</button>
+      </div>
+      <p class="hint">Salve os códigos abaixo para carregar automaticamente no site.</p>
+      <form id="script-form" class="stack">
+        <label>
+          Meta Pixel (script completo)
+          <textarea id="meta-pixel" rows="6" placeholder="<script>...</script>"></textarea>
+        </label>
+        <label>
+          Códigos Google (GTM, GA4, Ads)
+          <textarea id="google-codes" rows="6" placeholder="<script>...</script>"></textarea>
+        </label>
+        <label>
+          Scripts no HEAD
+          <textarea id="head-scripts" rows="8" placeholder="Qualquer HTML/script para o head"></textarea>
+        </label>
+        <label>
+          Scripts no BODY
+          <textarea id="body-scripts" rows="8" placeholder="Inserido no início do body"></textarea>
+        </label>
+        <label>
+          Scripts no FOOTER
+          <textarea id="footer-scripts" rows="8" placeholder="Inserido no final do body"></textarea>
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn">Salvar scripts</button>
+          <button type="button" id="clear-btn" class="btn ghost">Limpar tudo</button>
+        </div>
+      </form>
+      <p class="ok" id="status-msg"></p>
+    </section>
+  </main>
+
+  <script src="./admin.js"></script>
+</body>
+</html>
