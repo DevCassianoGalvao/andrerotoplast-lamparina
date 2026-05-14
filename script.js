@@ -1,4 +1,4 @@
-const CASE_ICON = "./assets/icones/figma-case-cocacola.svg";
+﻿const CASE_ICON = "./assets/icones/figma-case-cocacola.svg";
 const LOCAL_ICON_FALLBACK = "./assets/icones/figma-lines-icon.svg";
 const getHeaderOffset = () => document.querySelector(".site-header")?.offsetHeight ?? 101;
 
@@ -46,75 +46,138 @@ const PRODUCT_LINES = [
     title: "Linha Confort / Touch",
     environment: "Clínicas e Escritórios",
     description: "Foco em silêncio e design moderno para ambientes que exigem discrição.",
-    models: ["Roto 60", "Roto 70", "Roto 80", "Roto 95", "Roto 100", "Roto 140", "Roto 160", "Roto 170", "Roto 180"],
-    fallbackTerms: ["ROTO 60", "ROTO 70", "ROTO 80", "ROTO 95", "ROTO 100", "ROTO 140", "ROTO 160", "ROTO 170", "ROTO 180"]
+    altKind: "Climatizador",
+    models: [
+      { label: "Roto 60 Touch", match: ["RODO 60"] },
+      { label: "Roto 70 Touch", match: ["RODO 70"] },
+      { label: "Roto 80 Touch", match: ["RODO 80"] },
+      { label: "Roto 95 Touch", match: ["RODO 95"] },
+      { label: "Roto 100 Touch", match: ["RODO 100"] },
+      { label: "Roto 140 Confort/Touch", match: ["RODO 140"] },
+      { label: "Roto 160 Confort/Touch", match: ["RODO 160"] },
+      { label: "Roto 170 Confort/Touch", match: ["RODO 170"] },
+      { label: "Roto 180 Confort", match: ["RODO 180"] }
+    ]
   },
   {
     id: "standard",
     title: "Linha Standard",
     environment: "Residências e Comércios",
     description: "Equilíbrio entre custo-benefício e eficiência para áreas menores.",
-    models: ["Roto 60", "Roto 70", "Roto 80", "Roto 95", "Roto 100", "Roto 140", "Roto 160", "Roto 170", "Roto 190", "Roto 65"],
-    fallbackTerms: ["ROTO 60", "ROTO 70", "ROTO 80", "ROTO 95"]
+    altKind: "Climatizador",
+    models: [
+      { label: "Roto 65 Standard", match: ["ROTO 65 STANDARD"] },
+      { label: "Roto 80 Standard", match: ["RODO 80"] },
+      { label: "Roto 95 Standard", match: ["RODO 95"] },
+      { label: "Roto 100 Standard", match: ["RODO 100"] },
+      { label: "Roto 140 Standard", match: ["RODO 140"] },
+      { label: "Roto 160 Standard", match: ["RODO 160"] },
+      { label: "Roto 170 Standard", match: ["RODO 170"] },
+      { label: "Roto 190 Standard", match: ["RODO 190"], launch2026: true }
+    ]
   },
   {
     id: "siroco",
     title: "Linha Siroco",
-    environment: "Pequenos Escritórios",
-    description: "Climatização pontual e compacta.",
-    models: [
-      "Roto 35", "Roto 40", "Roto 45", "Roto 50",
-      "Central 200 Evaporativa", "Roto 155", "Roto 115", "Roto 85", "Roto 26",
-      "Exaustor Simples Aspiracao 560", "Exaustor Simples Aspiracao 450", "Exaustor Simples Aspiracao 390", "Exaustor Simples Aspiracao"
-    ],
-    fallbackTerms: ["CENTRAL 200", "ROTO 26", "ROTO 30", "ROTO 85", "EXAUSTOR SIMPLES ASPIRACAO"]
+    environment: "Climatização por dutos para galpões e grandes ambientes",
+    description: "Linha de alta vazão para aplicações por dutos em grandes áreas.",
+    groups: [
+      {
+        title: "Climatizadores Siroco",
+        altKind: "Climatizador",
+        models: [
+          { label: "Central 200 Evaporativa", match: ["CENTRAL 200"] },
+          { label: "Roto 155 Siroco", match: ["ROTO 155"] },
+          { label: "Roto 115 Siroco", match: ["ROTO 115"] },
+          { label: "Roto 85 Siroco", match: ["ROTO 85"] },
+          { label: "Roto 26 Siroco", match: ["ROTO 26"] }
+        ]
+      },
+      {
+        title: "Exaustores Siroco",
+        altKind: "Exaustor",
+        models: [
+          { label: "Exaustor Simples Aspiração 560", match: ["EXAUSTOR SIMPLES ASPIRACAO"] },
+          { label: "Exaustor Simples Aspiração 450", match: ["EXAUSTOR SIMPLES ASPIRACAO 450"] },
+          { label: "Exaustor Simples Aspiração 390", match: ["EXAUSTOR SIMPLES ASPIRACAO 390"] }
+        ]
+      }
+    ]
   },
   {
     id: "teto",
     title: "Linha Teto",
     environment: "Lojas e Galpões com teto alto",
     description: "Instalação suspensa para otimização de espaço no chão.",
-    models: ["Roto 60", "Roto 70", "Roto 80", "Roto 100", "Roto 110 Teto", "Roto 150 Teto", "Roto 90 Teto"],
-    fallbackTerms: ["TETO"]
+    altKind: "Climatizador",
+    models: [
+      { label: "Roto 90 Teto", match: ["ROTO 90 TETO"] },
+      { label: "Roto 110 Teto", match: ["ROTO 110 TETO"] },
+      { label: "Roto 150 Teto", match: ["ROTO 150 TETO"] }
+    ]
   },
   {
     id: "exaustor",
     title: "Linha Exaustor",
     environment: "Indústrias e Galpões",
     description: "Renovação de ar pesada para garantir saúde e segurança.",
-    models: ["Exaustor 36", "Exaustor 42", "Exaustor 48", "Exaustor 54", "Exaustor 80", "Exaustor 100", "Exaustor 140", "Exaustor 160"],
-    fallbackTerms: ["EXAUSTOR 54", "EXAUSTOR 60", "EXAUSTOR 80", "EXAUSTOR 100", "EXAUSTOR 140", "EXAUSTOR 160"]
+    altKind: "Exaustor",
+    models: [
+      { label: "Exaustor 80", match: ["EXAUSTOR 80"] },
+      { label: "Exaustor 100", match: ["EXAUSTOR 100"] },
+      { label: "Exaustor 140", match: ["EXAUSTOR 140"] },
+      { label: "Exaustor 160", match: ["EXAUSTOR 160"] }
+    ]
   },
   {
     id: "sense",
     title: "Linha Sense",
     environment: "Escolas e Pequenos Comércios",
     description: "Linha compacta e silenciosa para ambientes menores.",
-    models: ["Roto 30", "Exaustor 54", "Exaustor 60"],
-    fallbackTerms: ["ROTO 30", "EXAUSTOR 54", "EXAUSTOR 60"]
+    models: [
+      { label: "Roto 30 Sense", match: ["ROTO 30"], altKind: "Climatizador" },
+      { label: "Exaustor 54 Sense", match: ["EXAUSTOR 54"], altKind: "Exaustor" },
+      { label: "Exaustor 60 Sense", match: ["EXAUSTOR 60"], altKind: "Exaustor" }
+    ]
   },
   {
     id: "portatil",
     title: "Linha Portátil",
     environment: "Restaurantes e Ambientes Temporários",
     description: "Mobilidade total, climatização sem necessidade de obra.",
-    models: ["Roto 38", "Roto 42", "Roto 43", "Roto 44", "Roto 46", "Roto 47", "Roto 49", "Roto 52", "Roto 55", "Roto 58", "Roto 55 Portátil Alongado"],
-    fallbackTerms: ["VENTILADOR PORTATIL"]
+    altKind: "Climatizador",
+    models: [
+      { label: "Roto 38 Portátil", match: ["RODO 38"] },
+      { label: "Roto 42 Portátil", match: ["RODO 42"], launch2026: true },
+      { label: "Roto 46 Portátil", match: ["RODO 43"] },
+      { label: "Roto 44 Portátil", match: ["RODO 44"] },
+      { label: "Roto 47 Portátil", match: ["RODO 47 PORTATIL"], launch2026: true },
+      { label: "Roto 49 Portátil", match: ["RODO 49 PORTATIL"] },
+      { label: "Roto 52 Portátil", match: ["RODO 52 PORTATIL"] },
+      { label: "Roto 55 Portátil", match: ["RODO 55 PORTATIL"] },
+      { label: "Roto 55 Portátil Alongado", match: ["ROTO 55 PORTATIL ALONGADO"] },
+      { label: "Roto 58 Portátil", match: ["RODO 58 PORTATIL"] }
+    ]
   },
   {
     id: "hvls",
     title: "Linha Ventiladores HVLS",
     environment: "Galpões Industriais e CD",
     description: "Alto volume de ar em baixa velocidade para grandes áreas.",
-    models: ["HVLS 3000", "HVLS 7000", "Ventilador Portátil Industrial 80", "Ventilador Portátil Industrial 130"],
-    fallbackTerms: ["VENTILADOR 3000", "VENTILADOR 7000", "VENTILADOR PORTATIL"]
+    altKind: "Ventilador",
+    models: [
+      { label: "Ventilador HVLS 3000", match: ["VENTILADOR 3000"] },
+      { label: "Ventilador HVLS 7000", match: ["VENTILADOR 7000"] },
+      { label: "Ventilador Portátil Industrial 130", match: ["VENTILADOR PORTATIL 1"], launch2026: true },
+      { label: "Ventilador Portátil Industrial 80", match: ["VENTILADOR PORTATIL"], launch2026: true }
+    ]
   }
 ];
 
 const normalizeAsset = (name) =>
   name
     .replace(/\.png$/i, "")
-    .replace(/_/g, " ")
+    .replace(/[-_]/g, " ")
     .replace(/\s+/g, " ")
     .replace(/\bRODO\b/gi, "ROTO")
     .normalize("NFD")
@@ -128,12 +191,15 @@ const cleanDisplay = (name) =>
     .replace(/\s+\d$/g, "")
     .trim();
 
-const assetList = (Array.isArray(window.PRODUCT_ASSETS) ? window.PRODUCT_ASSETS : []).map((file) => ({
-  file,
-  normalized: normalizeAsset(file),
-  display: cleanDisplay(file),
-  src: `./assets/produtos/${file}`
-}));
+const assetList = (Array.isArray(window.PRODUCT_ASSETS) ? window.PRODUCT_ASSETS : [])
+  .map((file) => ({
+    file,
+    normalized: normalizeAsset(file),
+    display: cleanDisplay(file),
+    src: `./assets/produtos/${file}`,
+    penalty: /-1\.png$/i.test(file) ? 1 : 0
+  }))
+  .sort((a, b) => a.penalty - b.penalty);
 
 const renderSegments = () => {
   const target = document.getElementById("segment-grid");
@@ -179,44 +245,35 @@ const renderSimpleLines = () => {
   `).join("");
 };
 
-const buildLineProducts = (line) => {
+const buildLineProducts = (line, modelList = line.models, defaultAltKind = line.altKind || "Climatizador") => {
   const used = new Set();
   const selected = [];
-  const findMatches = (term) => {
-    const normalizedTerm = term.toUpperCase().replace(/\s+/g, " ");
+
+  const findMatches = (terms) => {
+    const normalizedTerms = (Array.isArray(terms) ? terms : [terms]).map((term) => normalizeAsset(term));
     return assetList.filter((asset) => {
       if (used.has(asset.file)) return false;
-      return asset.normalized.includes(normalizedTerm) || normalizedTerm.includes(asset.normalized);
+      return normalizedTerms.some((normalizedTerm) =>
+        asset.normalized.includes(normalizedTerm) || normalizedTerm.includes(asset.normalized)
+      );
     });
   };
 
-  line.models.forEach((model) => {
-    const matches = findMatches(model);
-    if (matches.length) {
-      const [match] = matches;
-      used.add(match.file);
-      selected.push(match);
-    }
+  modelList.forEach((model) => {
+    const matches = findMatches(model.match || model.label);
+    if (!matches.length) return;
+
+    const [match] = matches;
+    used.add(match.file);
+    selected.push({
+      display: model.label,
+      src: match.src,
+      launch2026: Boolean(model.launch2026),
+      altKind: model.altKind || defaultAltKind
+    });
   });
 
-  if (!selected.length) {
-    line.fallbackTerms.forEach((term) => {
-      const fallbackMatches = findMatches(term);
-      fallbackMatches.forEach((match) => {
-        used.add(match.file);
-        selected.push(match);
-      });
-    });
-  }
-
-  if (!selected.length) {
-    return [{
-      display: line.models[0].toUpperCase(),
-      src: "./assets/img/RODO 60 1.png"
-    }];
-  }
-
-  return selected.map((item) => ({ display: item.display, src: item.src }));
+  return selected;
 };
 
 const bindSwipe = (element, onPrev, onNext, stopHorizontalBubble = false) => {
@@ -285,7 +342,8 @@ const createInnerCarousel = (products) => {
     article.className = "product-item";
     article.innerHTML = `
       <figure class="product-frame">
-        <img src="${item.src}" alt="${item.display}">
+        <img src="${item.src}" alt="${item.display} - ${item.altKind || "Climatizador"} Rotoplast">
+        ${item.launch2026 ? '<span class="product-badge">Lançamento 2026</span>' : ""}
         <figcaption class="product-name">${item.display}</figcaption>
       </figure>
     `;
@@ -353,6 +411,51 @@ const createInnerCarousel = (products) => {
 
   window.addEventListener("resize", update);
   update();
+  return wrapper;
+};
+
+const createTabbedCarousels = (line) => {
+  const wrapper = document.createElement("div");
+  wrapper.className = "line-tabs-wrapper";
+  wrapper.innerHTML = `
+    <div class="line-tabs" role="tablist" aria-label="Categorias da ${line.title}"></div>
+    <div class="line-tabs-panels"></div>
+  `;
+
+  const tabList = wrapper.querySelector(".line-tabs");
+  const panels = wrapper.querySelector(".line-tabs-panels");
+  const tabs = [];
+
+  line.groups.forEach((group, idx) => {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "line-tab";
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+    tab.textContent = group.title;
+
+    const panel = document.createElement("div");
+    panel.className = "line-tab-panel";
+    panel.hidden = idx !== 0;
+    panel.appendChild(createInnerCarousel(buildLineProducts(line, group.models, group.altKind)));
+
+    tab.addEventListener("click", () => {
+      tabs.forEach((entry, tabIndex) => {
+        const active = entry.tab === tab;
+        entry.tab.classList.toggle("active", active);
+        entry.tab.setAttribute("aria-selected", active ? "true" : "false");
+        entry.panel.hidden = !active;
+        if (active) entry.tab.focus();
+        if (tabIndex === idx) entry.panel.querySelector(".inner-viewport")?.dispatchEvent(new Event("resize"));
+      });
+    });
+
+    tab.classList.toggle("active", idx === 0);
+    tabList.appendChild(tab);
+    panels.appendChild(panel);
+    tabs.push({ tab, panel });
+  });
+
   return wrapper;
 };
 
@@ -485,8 +588,11 @@ const renderNestedProducts = () => {
       <p class="line-description">${line.description}</p>
     `;
 
-    const products = buildLineProducts(line);
-    shell.appendChild(createInnerCarousel(products));
+    if (line.groups?.length) {
+      shell.appendChild(createTabbedCarousels(line));
+    } else {
+      shell.appendChild(createInnerCarousel(buildLineProducts(line)));
+    }
 
     slide.appendChild(shell);
     track.appendChild(slide);
@@ -615,3 +721,7 @@ initMobileMenu();
 initAnchorScroll();
 initIconFallbacks();
 initRevealAnimations();
+
+
+
+

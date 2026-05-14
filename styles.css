@@ -710,6 +710,43 @@ section { padding: 80px 0; }
   line-height: 1.5;
 }
 
+.line-tabs-wrapper {
+  margin-top: 16px;
+}
+
+.line-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.line-tab {
+  border: 1px solid rgba(242, 138, 67, 0.45);
+  background: transparent;
+  color: #f7c9ac;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.line-tab.active {
+  background: #f28a43;
+  color: #fff;
+  border-color: #f28a43;
+}
+
+.line-tabs-panels {
+  margin-top: 8px;
+}
+
+.line-tab-panel[hidden] {
+  display: none;
+}
+
 .inner-viewport {
   margin-top: 20px;
   overflow: hidden;
@@ -759,16 +796,36 @@ section { padding: 80px 0; }
   left: 10px;
   right: 10px;
   bottom: 8px;
-  height: 41px;
+  height: 40px;
   border-radius: 14px;
   background: rgba(0,0,0,.71);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
   color: #fff;
   font-family: "Outfit", sans-serif;
-  font-size: 30px;
-  line-height: 26px;
-  font-weight: 500;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 2;
+  background: #f28a43;
+  color: #fff;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
 }
 
 .inner-dots {
@@ -1083,7 +1140,11 @@ section { padding: 80px 0; }
   .line-shell h3 { font-size: 36px; line-height: 1.1; }
   .line-sub { font-size: 22px; }
   .product-item { min-width: 50%; padding: 0 6px; }
-  .product-name { font-size: 24px; }
+  .product-name {
+    font-size: 18px;
+    height: 38px;
+    padding: 0 12px;
+  }
   .product-frame img {
     --img-scale: 1.16;
     padding: 10px 10px 36px;
@@ -1113,6 +1174,11 @@ section { padding: 80px 0; }
   .nested-products h2,
   .cta-inner h2 { font-size: 29px; }
   .nested-products h2 { margin-bottom: 28px; }
+  .product-name {
+    font-size: 16px;
+    height: 36px;
+    padding: 0 10px;
+  }
   .mobile-arrow {
     width: 38px;
     height: 38px;
